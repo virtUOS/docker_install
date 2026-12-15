@@ -2,7 +2,7 @@
 
 - name: Load kernel modules on el10
   ansible.builtin.include_tasks: el10.yml
-  when: ansible_distribution_major_version == "10"
+  when: ansible_facts["distribution_major_version"] == "10"
 
 - name: Install docker repository
   ansible.builtin.get_url:
